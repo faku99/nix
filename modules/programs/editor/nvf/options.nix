@@ -24,6 +24,7 @@
       signcolumn = "yes";
       smartindent = true; # Automatically insert indentation in some cases
       softtabstop = 4; # Indent by 4 spaces when pressing TAB
+      winborder = "rounded"; # Default border for all floating windows
     };
 
     # theme.name is left to stylix's nvf integration (stylix.targets.nvf) on
