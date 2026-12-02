@@ -8,7 +8,6 @@
 
       home.packages = with pkgs; [
         nodejs
-        openspec
         uv
         zellij
       ];
