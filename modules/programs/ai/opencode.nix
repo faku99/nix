@@ -9,7 +9,6 @@
       home.packages = with pkgs; [
         nodejs
         uv
-        zellij
       ];
 
       programs.opencode = {

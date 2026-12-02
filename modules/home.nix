@@ -10,7 +10,7 @@
         ouch
         fd
         ripgrep
-        unzip
+        zellij
       ];
 
       programs = {
