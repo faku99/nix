@@ -9,7 +9,12 @@
         programs.thunar = {
           enable = true;
           plugins = with pkgs; [
-            thunar-archive-plugin
+            (thunar-archive-plugin.overrideAttrs (old: {
+              # FIXME: drop when thunar-archive-plugin finds .tap files outside its own prefix
+              postInstall = (old.postInstall or "") + ''
+                ln -s ${xarchiver}/libexec/thunar-archive-plugin/xarchiver.tap $out/libexec/thunar-archive-plugin/
+              '';
+            }))
             thunar-volman
             thunar-media-tags-plugin
           ];
