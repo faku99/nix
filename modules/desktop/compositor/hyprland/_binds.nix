@@ -1,5 +1,6 @@
 {
   lib,
+  screenshot,
   ...
 }:
 let
@@ -80,6 +81,11 @@ in
   (bind "${mod} + RETURN" (exec "$TERMINAL"))
   (bind "${mod} + SPACE" (exec "$DESKTOP_LAUNCHER"))
   (bind "${mod} + SHIFT + SPACE" (exec "$DESKTOP_POWERMENU"))
+
+  # Screenshots
+  (bind "${mod} + P" (exec "${lib.getExe screenshot} screen"))
+  (bind "${mod} + SHIFT + P" (exec "${lib.getExe screenshot} active"))
+  (bind "${mod} + ALT + P" (exec "${lib.getExe screenshot} area"))
 
   # Volume
   (bindLocked "XF86AudioMute" (exec "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))

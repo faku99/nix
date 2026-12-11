@@ -49,6 +49,18 @@
       }:
       let
         cursorSize = if config.stylix.enable or false then toString config.stylix.cursor.size else "32";
+        screenshot = pkgs.writeShellApplication {
+          name = "screenshot";
+          runtimeInputs = [
+            pkgs.coreutils
+            pkgs.grimblast
+          ];
+          text = ''
+            dir="$HOME/Pictures/screenshots"
+            mkdir -p "$dir"
+            exec grimblast --notify copysave "$1" "$dir/$(date +%Y%m%d_%H%M%S).png"
+          '';
+        };
       in
       {
         services.network-manager-applet.enable = true;
@@ -61,7 +73,7 @@
 
           plugins = [ ];
           settings = {
-            bind = import ./_binds.nix { inherit lib; };
+            bind = import ./_binds.nix { inherit lib screenshot; };
 
             curve = [
               {
