@@ -238,6 +238,7 @@ in
 
         home.file."${workConfigDir}/CLAUDE.md".text = files."CLAUDE.md";
         home.file."${workConfigDir}/settings.json".text = files."settings.json";
+        home.file."${workConfigDir}/skills/fill-pr".source = ./skills/fill-pr;
       };
   };
 }
